@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Care Clinic — Multi-Specialty Family & Diagnostic Clinic</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B2545',
+                        'navy-dark': '#071A31',
+                        teal: '#0D7C7B',
+                        'teal-dark': '#096362',
+                        'teal-light': '#E6F4F4',
+                        ice: '#F4F7FA',
+                        slatebody: '#4A5568',
+                        borderline: '#E2E8F0',
+                    },
+                    fontFamily: {
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #4A5568;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        /* Smooth Modal Transitions */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(12px) scale(0.99);
+            opacity: 0;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-slatebody selection:bg-teal-light selection:text-navy">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-navy text-white text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <a href="tel:+912066408200" class="inline-flex items-center gap-1.5 hover:text-teal-light transition-colors font-medium">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#38B2AC]"></i>
+                    <span>Reception &amp; Emergency: +91 20 6640 8200</span>
+                </a>
+                <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-[#38B2AC]"></i>
+                    <span>Mon–Sat: 8:00 AM – 9:00 PM &nbsp;|&nbsp; Sun: 9:00 AM – 2:00 PM</span>
+                </span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="inline-flex items-center gap-1.5 text-slate-300">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#38B2AC]"></i>
+                    <span>Baner Road, Pune</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-emerald-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Open Now
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sticky Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center shadow-sm group-hover:bg-teal transition-colors">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                        <path d="M12 8v8M8 12h8"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-xl text-navy block leading-none tracking-tight">Apex Care Clinic</span>
+                    <span class="text-[11px] font-medium text-teal uppercase tracking-wider mt-0.5 block">Family &amp; Diagnostics</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-navy/80">
+                <a href="#departments" class="hover:text-teal transition-colors">Departments</a>
+                <a href="#departments" onclick="setFilterAndScroll('diagnostics')" class="hover:text-teal transition-colors">Diagnostics</a>
+                <a href="#facility" class="hover:text-teal transition-colors">Facility</a>
+                <a href="#patient-info" class="hover:text-teal transition-colors">Patient Info</a>
+                <a href="#contact" class="hover:text-teal transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/912066408200?text=Hello%20Apex%20Care%20Clinic%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 border border-emerald-600/30 text-emerald-700 hover:bg-emerald-50 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp Us</span>
+                </a>
+                <a href="#book-appointment" class="inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-lg shadow-sm transition-colors">
+                    <i data-lucide="calendar-plus" class="w-4 h-4 hidden sm:inline"></i>
+                    <span>Book Appointment</span>
+                </a>
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-navy border border-borderline hover:bg-ice" aria-label="Open menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-borderline px-4 py-4 space-y-2.5 shadow-lg">
+            <a href="#departments" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-navy hover:text-teal">Departments</a>
+            <a href="#departments" onclick="setFilterAndScroll('diagnostics'); closeMobileMenu();" class="block py-2 text-sm font-medium text-navy hover:text-teal">Diagnostics &amp; Lab</a>
+            <a href="#facility" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-navy hover:text-teal">Facility &amp; Standards</a>
+            <a href="#patient-info" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-navy hover:text-teal">Patient Info &amp; Insurance</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-navy hover:text-teal">Contact &amp; Directions</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Hero Section -->
+        <section class="bg-ice border-b border-borderline">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-teal-light border border-teal/20 text-teal text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>NABH-Standard Outpatient Care</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-navy leading-[1.1] tracking-tight">
+                            Modern Medical Care Built Around Your Family
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slatebody leading-relaxed max-w-xl">
+                            Same-day outpatient consultations, NABL-aligned in-house diagnostics, ECG, and pharmacy services under one clean, accessible roof in Baner, Pune.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                            <a href="#book-appointment" class="inline-flex items-center gap-2 bg-teal hover:bg-teal-dark text-white font-semibold text-sm px-6 py-3.5 rounded-lg shadow-sm transition-colors">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Book a Consultation</span>
+                            </a>
+                            <a href="https://wa.me/912066408200?text=Hello%20Apex%20Care%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-navy border border-borderline font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                                <span>One-Click WhatsApp Inquiry</span>
+                            </a>
+                        </div>
+
+                        <!-- Compact Trust Metrics -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-borderline">
+                            <div>
+                                <p class="font-heading font-bold text-xl text-navy">15+ Years</p>
+                                <p class="text-xs text-slatebody mt-0.5">Serving Families</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-xl text-navy">Same-Day</p>
+                                <p class="text-xs text-slatebody mt-0.5">Lab Results</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-xl text-navy">24/7 Desk</p>
+                                <p class="text-xs text-slatebody mt-0.5">WhatsApp Support</p>
+                            </div>
+                            <div>
+                                <p class="font-heading font-bold text-xl text-navy">Cashless</p>
+                                <p class="text-xs text-slatebody mt-0.5">Insurance Accepted</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Crisp Clinic Reception Image (NO text overlays, NO people/doctors) -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden border border-borderline bg-white shadow-md aspect-[4/3] sm:aspect-[16/11]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85" 
+                                alt="Bright modern medical clinic interior and consultation suite at Apex Care Clinic"
+                                onerror="this.src='https://placehold.co/1200x825/F4F7FA/0B2545?text=Apex+Care+Clinic+Interior'"
+                                class="w-full h-full object-cover object-center"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Quick Action Strip -->
+        <section class="relative -mt-6 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <a href="#book-appointment" class="bg-white rounded-xl border border-borderline p-5 shadow-sm hover:border-teal hover:shadow-md transition-all flex items-start gap-4 group">
+                    <div class="w-11 h-11 rounded-lg bg-teal-light text-teal flex items-center justify-center shrink-0 group-hover:bg-teal group-hover:text-white transition-colors">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-navy text-base">Book OPD Slot</h2>
+                        <p class="text-xs text-slatebody mt-1 leading-relaxed">Reserve morning, afternoon, or evening slots with minimal wait times.</p>
+                    </div>
+                </a>
+
+                <a href="#departments" onclick="setFilterAndScroll('diagnostics')" class="bg-white rounded-xl border border-borderline p-5 shadow-sm hover:border-teal hover:shadow-md transition-all flex items-start gap-4 group">
+                    <div class="w-11 h-11 rounded-lg bg-teal-light text-teal flex items-center justify-center shrink-0 group-hover:bg-teal group-hover:text-white transition-colors">
+                        <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-navy text-base">In-House Lab Tests</h2>
+                        <p class="text-xs text-slatebody mt-1 leading-relaxed">Pathology, lipid profiles, thyroid, HbA1c, and ECG with digital reports.</p>
+                    </div>
+                </a>
+
+                <a href="tel:+912066408200" class="bg-white rounded-xl border border-borderline p-5 shadow-sm hover:border-navy hover:shadow-md transition-all flex items-start gap-4 group">
+                    <div class="w-11 h-11 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                        <i data-lucide="ambulance" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-navy text-base">Emergency &amp; Triage Info</h2>
+                        <p class="text-xs text-slatebody mt-1 leading-relaxed">Immediate outpatient stabilization &amp; urgent desk line: <span class="font-semibold text-navy">+91 20 6640 8200</span></p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. Clinical Departments (Interactive Filterable Grid) -->
+        <section id="departments" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-teal">Clinical Services</span>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy mt-1.5">Medical Departments</h2>
+                    <p class="text-sm text-slatebody mt-2 max-w-xl">Comprehensive outpatient care and diagnostics across eight dedicated clinical departments.</p>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="deptFilters">
+                    <button data-filter="all" class="dept-filter-btn active px-4 py-2 rounded-lg text-xs font-semibold bg-navy text-white transition-colors cursor-pointer">All Departments</button>
+                    <button data-filter="primary" class="dept-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-ice text-navy border border-borderline hover:border-teal transition-colors cursor-pointer">Primary Care</button>
+                    <button data-filter="diagnostics" class="dept-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-ice text-navy border border-borderline hover:border-teal transition-colors cursor-pointer">Diagnostics</button>
+                    <button data-filter="preventive" class="dept-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-ice text-navy border border-borderline hover:border-teal transition-colors cursor-pointer">Preventive Health</button>
+                </div>
+            </div>
+
+            <!-- 8 Department Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="departmentsGrid">
+                <!-- Rendered via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 6. Our Facility & Standards (Gallery - ZERO text overlays) -->
+        <section id="facility" class="bg-ice border-y border-borderline py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-teal">Clinic Infrastructure</span>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy mt-1.5">Our Facility &amp; Clinical Standards</h2>
+                    <p class="text-sm sm:text-base text-slatebody mt-2.5 leading-relaxed">Designed for strict infection control, patient privacy, and wheelchair accessibility—with HEPA-filtered consultation rooms and calibrated diagnostic equipment.</p>
+                </div>
+
+                <!-- 3-Column Clean Photo Grid (captions strictly BELOW photos) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <figure class="bg-white rounded-2xl border border-borderline overflow-hidden shadow-sm">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Clean modern clinic waiting lounge and reception corridor"
+                                onerror="this.src='https://placehold.co/800x600/F4F7FA/0B2545?text=Modern+Reception+%26+Lounge'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="font-heading font-bold text-navy text-base">Reception &amp; Waiting Lounge</h3>
+                            <p class="text-xs text-slatebody mt-1.5 leading-relaxed">Spacious, sanitized seating area with digital queue management and step-free access.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="bg-white rounded-2xl border border-borderline overflow-hidden shadow-sm">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Sterile modern outpatient consultation and examination room"
+                                onerror="this.src='https://placehold.co/800x600/F4F7FA/0B2545?text=Consultation+%26+Exam+Suite'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="font-heading font-bold text-navy text-base">Private Consultation Suites</h3>
+                            <p class="text-xs text-slatebody mt-1.5 leading-relaxed">Sound-insulated rooms equipped for examination, vitals monitoring, and minor procedures.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="bg-white rounded-2xl border border-borderline overflow-hidden shadow-sm">
+                        <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Modern clinical pathology and medical diagnostic laboratory equipment"
+                                onerror="this.src='https://placehold.co/800x600/F4F7FA/0B2545?text=Diagnostic+Pathology+Lab'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="font-heading font-bold text-navy text-base">In-House Diagnostic Lab</h3>
+                            <p class="text-xs text-slatebody mt-1.5 leading-relaxed">Automated analyzers for blood chemistry, ECG, and rapid screening with same-day reporting.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. How Your Visit Works -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-teal">Patient Workflow</span>
+                <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy mt-1.5">How Your Visit Works</h2>
+                <p class="text-sm text-slatebody mt-2">A structured, predictable outpatient experience designed to respect your time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border border-borderline rounded-2xl p-7 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white font-heading font-bold text-sm mb-5">01</span>
+                    <h3 class="font-heading font-bold text-xl text-navy">Book Slot Online or WhatsApp</h3>
+                    <p class="text-sm text-slatebody mt-2.5 leading-relaxed">Select your department, preferred date, and time window. Receive an instant booking reference ID on screen and via our desk.</p>
+                </div>
+
+                <div class="bg-white border border-borderline rounded-2xl p-7 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal text-white font-heading font-bold text-sm mb-5">02</span>
+                    <h3 class="font-heading font-bold text-xl text-navy">Check-In &amp; Consultation</h3>
+                    <p class="text-sm text-slatebody mt-2.5 leading-relaxed">Quick digital registration at reception, baseline vitals check, followed by a private consultation and any on-site lab orders.</p>
+                </div>
+
+                <div class="bg-white border border-borderline rounded-2xl p-7 relative">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white font-heading font-bold text-sm mb-5">03</span>
+                    <h3 class="font-heading font-bold text-xl text-navy">Digital Prescription &amp; Lab Reports</h3>
+                    <p class="text-sm text-slatebody mt-2.5 leading-relaxed">Leave with a clear digital prescription, pharmacy fulfillment on-site, and lab reports delivered directly to your phone or email.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Patient Information & Accepted Insurance -->
+        <section id="patient-info" class="bg-ice border-y border-borderline py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Accepted Insurance & TPA Partners -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl border border-borderline p-7 sm:p-8">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <i data-lucide="shield" class="w-5 h-5 text-teal"></i>
+                            <h2 class="font-heading font-bold text-2xl text-navy">Accepted Insurance &amp; TPAs</h2>
+                        </div>
+                        <p class="text-sm text-slatebody mb-6">Cashless OPD reimbursement and standardized itemized billing available for major health insurers.</p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">Star Health</div>
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">HDFC ERGO</div>
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">ICICI Lombard</div>
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">Niva Bupa</div>
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">Care Health</div>
+                            <div class="border border-borderline rounded-lg px-3 py-3 text-center text-xs font-semibold text-navy bg-ice/60">Medi Assist TPA</div>
+                        </div>
+                    </div>
+
+                    <!-- Clinic Timings & Visitor Info -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl border border-borderline p-7 sm:p-8 flex flex-col justify-between gap-6">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <i data-lucide="clock" class="w-5 h-5 text-teal"></i>
+                                <h2 class="font-heading font-bold text-2xl text-navy">Clinic Timings &amp; Visitor Info</h2>
+                            </div>
+                            <div class="divide-y divide-borderline text-sm">
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="font-medium text-navy">Monday – Saturday</span>
+                                    <span class="text-slatebody">8:00 AM – 9:00 PM</span>
+                                </div>
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="font-medium text-navy">Sunday</span>
+                                    <span class="text-slatebody">9:00 AM – 2:00 PM</span>
+                                </div>
+                                <div class="py-2.5 flex justify-between">
+                                    <span class="font-medium text-navy">Sample Collection (Fasting)</span>
+                                    <span class="text-slatebody">7:30 AM – 11:30 AM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-borderline">
+                            <div class="flex items-center gap-2 text-xs font-medium text-navy">
+                                <i data-lucide="accessibility" class="w-4 h-4 text-teal shrink-0"></i>
+                                <span>Wheelchair Access</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-medium text-navy">
+                                <i data-lucide="car" class="w-4 h-4 text-teal shrink-0"></i>
+                                <span>Reserved Parking</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs font-medium text-navy">
+                                <i data-lucide="file-text" class="w-4 h-4 text-teal shrink-0"></i>
+                                <span>Digital Records</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Interactive Appointment Booking Section -->
+        <section id="book-appointment" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="bg-white rounded-2xl border border-borderline shadow-sm overflow-hidden">
+                <div class="bg-navy px-6 sm:px-10 py-7 text-white">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#38B2AC]">Online Appointment Desk</span>
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl mt-1">Book an Outpatient Consultation</h2>
+                    <p class="text-sm text-slate-300 mt-1.5">Select your department, preferred date, and time slot to receive an instant digital confirmation slip.</p>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="inlineBookingForm" class="p-6 sm:p-10 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="bookDept" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Department *</label>
+                            <select id="bookDept" required class="w-full px-4 py-3 rounded-lg bg-ice border border-borderline text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal">
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Cardiology & ECG">Cardiology &amp; ECG</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Dental Care">Dental Care</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pathology & Lab">Pathology &amp; Lab</option>
+                                <option value="Preventive Health Checkups">Preventive Health Checkups</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="bookDate" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Preferred Date *</label>
+                            <input type="date" id="bookDate" required class="w-full px-4 py-3 rounded-lg bg-ice border border-borderline text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal">
+                        </div>
+                    </div>
+
+                    <!-- Time Slot Pill Buttons -->
+                    <div>
+                        <span class="block text-xs font-semibold text-navy uppercase tracking-wider mb-2.5">Preferred Time Window *</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="timeSlotGroup">
+                            <button type="button" data-slot="Morning (8:30 AM – 12:30 PM)" class="slot-pill active py-3 px-4 rounded-lg border text-xs font-semibold transition-all cursor-pointer bg-teal text-white border-teal">
+                                Morning (8:30 AM – 12:30 PM)
+                            </button>
+                            <button type="button" data-slot="Afternoon (1:00 PM – 4:30 PM)" class="slot-pill py-3 px-4 rounded-lg border text-xs font-semibold transition-all cursor-pointer bg-ice text-navy border-borderline hover:border-teal">
+                                Afternoon (1:00 PM – 4:30 PM)
+                            </button>
+                            <button type="button" data-slot="Evening (5:00 PM – 8:30 PM)" class="slot-pill py-3 px-4 rounded-lg border text-xs font-semibold transition-all cursor-pointer bg-ice text-navy border-borderline hover:border-teal">
+                                Evening (5:00 PM – 8:30 PM)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="bookPatientName" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Patient Full Name *</label>
+                            <input type="text" id="bookPatientName" required placeholder="e.g. Rajesh Deshmukh" class="w-full px-4 py-3 rounded-lg bg-ice border border-borderline text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal">
+                        </div>
+
+                        <div>
+                            <label for="bookPhone" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Mobile Number *</label>
+                            <input type="tel" id="bookPhone" required placeholder="+91 98200 00000" class="w-full px-4 py-3 rounded-lg bg-ice border border-borderline text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <span class="block text-xs font-semibold text-navy uppercase tracking-wider mb-2">Visit Type *</span>
+                            <div class="flex gap-3">
+                                <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-borderline bg-ice cursor-pointer has-[:checked]:border-teal has-[:checked]:bg-teal-light has-[:checked]:text-teal text-xs font-semibold text-navy">
+                                    <input type="radio" name="visitType" value="In-Clinic Consultation" checked class="sr-only">
+                                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                                    <span>In-Clinic</span>
+                                </label>
+                                <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-borderline bg-ice cursor-pointer has-[:checked]:border-teal has-[:checked]:bg-teal-light has-[:checked]:text-teal text-xs font-semibold text-navy">
+                                    <input type="radio" name="visitType" value="Video Consultation" class="sr-only">
+                                    <i data-lucide="video" class="w-4 h-4"></i>
+                                    <span>Video Consult</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="bookNotes" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Symptoms / Notes (Optional)</label>
+                            <input type="text" id="bookNotes" placeholder="Fever, routine checkup, lab review..." class="w-full px-4 py-3 rounded-lg bg-ice border border-borderline text-sm text-navy focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal">
+                        </div>
+                    </div>
+
+                    <div id="bookingError" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-4 py-3"></div>
+
+                    <button type="submit" class="w-full bg-teal hover:bg-teal-dark text-white font-semibold text-sm py-3.5 rounded-lg shadow-sm transition-colors cursor-pointer">
+                        Confirm Appointment Slot
+                    </button>
+                </form>
+
+                <!-- Digital Appointment Confirmation Slip -->
+                <div id="bookingConfirmation" class="hidden p-6 sm:p-10 bg-white">
+                    <div class="border-2 border-dashed border-teal/40 bg-teal-light/40 rounded-2xl p-6 sm:p-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-teal/20 pb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-teal text-white flex items-center justify-center">
+                                    <i data-lucide="check" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-xl text-navy">Appointment Confirmed</h3>
+                                    <p class="text-xs text-slatebody">Please show this digital slip at reception.</p>
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <span class="text-[11px] uppercase tracking-wider text-slatebody block font-medium">Booking Ref ID</span>
+                                <span id="confRefId" class="font-heading font-bold text-lg text-navy"></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                            <div><span class="text-xs text-slatebody block">Patient Name</span><strong id="confName" class="text-navy"></strong></div>
+                            <div><span class="text-xs text-slatebody block">Department</span><strong id="confDept" class="text-navy"></strong></div>
+                            <div><span class="text-xs text-slatebody block">Date</span><strong id="confDate" class="text-navy"></strong></div>
+                            <div><span class="text-xs text-slatebody block">Time Slot</span><strong id="confSlot" class="text-navy"></strong></div>
+                            <div><span class="text-xs text-slatebody block">Visit Type</span><strong id="confType" class="text-navy"></strong></div>
+                            <div><span class="text-xs text-slatebody block">Phone</span><strong id="confPhone" class="text-navy"></strong></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-teal/20">
+                            <a id="confWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Send Details on WhatsApp</span>
+                            </a>
+                            <button type="button" onclick="resetBookingForm()" class="text-xs sm:text-sm font-semibold text-navy hover:text-teal px-4 py-2.5 cursor-pointer">
+                                Book Another Visit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 10. Contact & Location Footer -->
+    <footer id="contact" class="bg-navy text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-teal flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                                <path d="M12 8v8M8 12h8"/>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-bold text-xl">Apex Care Clinic</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-xs">
+                        Multi-specialty family medicine, preventive health screenings, and in-house diagnostics delivering ethical, evidence-based outpatient care.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-slate-400">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><a href="#departments" class="hover:text-white transition-colors">Departments</a></li>
+                        <li><a href="#facility" class="hover:text-white transition-colors">Facility &amp; Lab</a></li>
+                        <li><a href="#patient-info" class="hover:text-white transition-colors">Insurance &amp; Timings</a></li>
+                        <li><a href="#book-appointment" class="hover:text-white transition-colors">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <!-- Emergency & Contact -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-slate-400">Emergency &amp; Desk</h4>
+                    <p class="text-sm text-slate-300"><strong class="text-white">Phone:</strong> +91 20 6640 8200</p>
+                    <p class="text-sm text-slate-300"><strong class="text-white">Email:</strong> care@apexcareclinic.in</p>
+                    <p class="text-xs text-slate-400 pt-1">Mon–Sat: 8:00 AM – 9:00 PM<br>Sun: 9:00 AM – 2:00 PM</p>
+                </div>
+
+                <!-- Interactive-Style Location Card -->
+                <div class="lg:col-span-3">
+                    <div class="bg-navy-dark border border-white/10 rounded-xl p-5 space-y-3">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-[#38B2AC] shrink-0 mt-0.5"></i>
+                            <div class="text-sm">
+                                <p class="font-semibold text-white">Apex Care Clinic</p>
+                                <p class="text-slate-300 text-xs mt-1 leading-relaxed">Ground &amp; 1st Floor, Crest Medical Plaza, Baner Road, Pune, Maharashtra 411045</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Baner+Road+Pune+411045" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-teal text-white text-xs font-semibold py-2.5 rounded-lg transition-colors">
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            <span>Get Directions</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+                <p>&copy; 2027 Apex Care Clinic. All rights reserved.</p>
+                <p>Multi-Specialty Outpatient &amp; Diagnostic Center · Baner, Pune</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick-Chat Button -->
+    <a href="https://wa.me/912066408200?text=Hello%20Apex%20Care%20Clinic%2C%20I%20have%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-30 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-lg transition-transform hover:-translate-y-0.5">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-xs font-semibold hidden sm:inline">WhatsApp Desk</span>
+    </a>
+
+    <!-- Department Details Modal -->
+    <div id="deptModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div class="modal-panel bg-white rounded-2xl border border-borderline w-full max-w-lg p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeDeptModal()" class="absolute top-5 right-5 p-2 rounded-lg text-slatebody hover:text-navy hover:bg-ice cursor-pointer" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div id="modalIconWrap" class="w-11 h-11 rounded-xl bg-teal-light text-teal flex items-center justify-center"></div>
+                <div>
+                    <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-wider text-teal"></span>
+                    <h3 id="modalTitle" class="font-heading font-bold text-2xl text-navy leading-tight"></h3>
+                </div>
+            </div>
+            <p id="modalDesc" class="text-sm text-slatebody leading-relaxed"></p>
+
+            <div class="mt-5 p-3.5 rounded-xl bg-ice border border-borderline flex items-center justify-between text-xs">
+                <span class="text-slatebody font-medium">Consultation Fee &amp; Timing</span>
+                <span id="modalFee" class="font-semibold text-navy"></span>
+            </div>
+
+            <div class="mt-5 space-y-4">
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-navy mb-2">Included Services</h4>
+                    <ul id="modalServices" class="space-y-1.5 text-sm text-slatebody"></ul>
+                </div>
+                <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                    <strong class="font-semibold">Preparation Note:</strong> <span id="modalPrep"></span>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-navy mb-2">Available OPD Slots</h4>
+                    <div id="modalSlots" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-7 flex items-center justify-end gap-3 pt-4 border-t border-borderline">
+                <button onclick="closeDeptModal()" class="px-4 py-2.5 text-xs font-semibold text-slatebody hover:text-navy cursor-pointer">Close</button>
+                <button id="modalBookBtn" class="bg-teal hover:bg-teal-dark text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer">
+                    Book This Department
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Clinical Departments Data
+        const departments = [
+            {
+                id: 'general-medicine',
+                name: 'General Medicine',
+                category: 'primary',
+                categoryLabel: 'Primary Care',
+                icon: 'stethoscope',
+                summary: 'Acute illness care, fever clinics, and chronic condition management.',
+                fee: '₹600 · Mon–Sun',
+                services: ['Fever, infection & respiratory care', 'Diabetes & hypertension monitoring', 'Thyroid & metabolic evaluations', 'Medical certificates & health reviews'],
+                prep: 'Bring any previous prescriptions, current medication list, or recent blood test reports.',
+                slots: ['8:30 AM – 12:30 PM', '1:00 PM – 4:30 PM', '5:00 PM – 8:30 PM']
+            },
+            {
+                id: 'pediatrics',
+                name: 'Pediatrics',
+                category: 'primary',
+                categoryLabel: 'Primary Care',
+                icon: 'baby',
+                summary: 'Child wellness exams, immunizations, and acute pediatric care.',
+                fee: '₹700 · Mon–Sat',
+                services: ['Newborn & infant growth tracking', 'Routine & booster immunizations', 'Childhood infections & allergy care', 'Nutrition & developmental guidance'],
+                prep: 'Please carry your child’s immunization card/record book for vaccination visits.',
+                slots: ['9:00 AM – 12:30 PM', '5:00 PM – 8:00 PM']
+            },
+            {
+                id: 'cardiology-ecg',
+                name: 'Cardiology & ECG',
+                category: 'diagnostics',
+                categoryLabel: 'Diagnostics',
+                icon: 'heart-pulse',
+                summary: 'Resting ECG, cardiac risk profiling, and blood pressure care.',
+                fee: '₹900 · Mon–Sat',
+                services: ['12-lead digital resting ECG', 'Chest pain & palpitation evaluation', 'Hypertension & lipid management', 'Pre-operative cardiac clearance'],
+                prep: 'Wear comfortable, loose-fitting two-piece clothing for easy ECG lead placement.',
+                slots: ['9:00 AM – 1:00 PM', '4:30 PM – 7:30 PM']
+            },
+            {
+                id: 'dermatology',
+                name: 'Dermatology',
+                category: 'primary',
+                categoryLabel: 'Primary Care',
+                icon: 'sparkles',
+                summary: 'Evidence-based clinical care for skin, hair, and nail conditions.',
+                fee: '₹800 · Mon–Sat',
+                services: ['Eczema, psoriasis & allergy management', 'Acne, scarring & pigmentation care', 'Fungal & bacterial skin infections', 'Hair fall & scalp assessment'],
+                prep: 'Avoid applying heavy makeup or medicated creams to the affected area prior to the exam.',
+                slots: ['10:00 AM – 1:00 PM', '5:00 PM – 8:00 PM']
+            },
+            {
+                id: 'dental-care',
+                name: 'Dental Care',
+                category: 'primary',
+                categoryLabel: 'Primary Care',
+                icon: 'smile',
+                summary: 'Preventive dental cleanings, fillings, and oral health consultations.',
+                fee: '₹500 · Mon–Sat',
+                services: ['Ultrasonic scaling & polishing', 'Tooth-colored composite fillings', 'Dental X-ray & root canal consults', 'Pediatric & senior oral screenings'],
+                prep: 'No fasting required. Inform the clinic if you are on blood thinners before procedures.',
+                slots: ['9:30 AM – 1:30 PM', '4:00 PM – 8:00 PM']
+            },
+            {
+                id: 'orthopedics',
+                name: 'Orthopedics',
+                category: 'primary',
+                categoryLabel: 'Primary Care',
+                icon: 'bone',
+                summary: 'Joint pain, sports injuries, back care, and fracture evaluation.',
+                fee: '₹850 · Mon–Sat',
+                services: ['Knee, shoulder & spine assessment', 'Sports sprain & ligament injury care', 'Arthritis & bone density guidance', 'Post-injury rehabilitation planning'],
+                prep: 'Bring any prior X-ray, MRI, or CT scan films and reports if available.',
+                slots: ['10:30 AM – 1:30 PM', '5:30 PM – 8:30 PM']
+            },
+            {
+                id: 'pathology-lab',
+                name: 'Pathology & Lab',
+                category: 'diagnostics',
+                categoryLabel: 'Diagnostics',
+                icon: 'microscope',
+                summary: 'Same-day blood panels, urine analysis, and rapid clinical tests.',
+                fee: 'From ₹250 · Daily',
+                services: ['CBC, HbA1c & fasting blood glucose', 'Lipid profile, liver & kidney panels', 'Thyroid (T3, T4, TSH) & Vitamin D/B12', 'Dengue, malaria & typhoid rapid tests'],
+                prep: '8–10 hours of overnight fasting (water allowed) is required for fasting sugar and lipid tests.',
+                slots: ['7:30 AM – 11:30 AM', '12:00 PM – 5:00 PM']
+            },
+            {
+                id: 'preventive-checkups',
+                name: 'Preventive Health Checkups',
+                category: 'preventive',
+                categoryLabel: 'Preventive Health',
+                icon: 'clipboard-check',
+                summary: 'Annual executive and family health packages for early detection.',
+                fee: 'From ₹1,999 · Daily',
+                services: ['Comprehensive 60+ parameter blood panel', 'ECG & baseline vitals assessment', 'Physician consultation & report review', 'Personalized lifestyle & screening roadmap'],
+                prep: 'Arrive fasting between 7:30 AM and 10:30 AM. Light breakfast can be taken after sample collection.',
+                slots: ['7:30 AM – 11:00 AM', '11:00 AM – 1:00 PM']
+            }
+        ];
+
+        let selectedTimeSlot = 'Morning (8:30 AM – 12:30 PM)';
+
+        // Render Department Grid
+        function renderDepartments(filter = 'all') {
+            const grid = document.getElementById('departmentsGrid');
+            const list = filter === 'all' ? departments : departments.filter(d => d.category === filter);
+
+            grid.innerHTML = list.map(d => `
+                <article class="bg-white rounded-xl border border-borderline p-5 flex flex-col justify-between hover:border-teal hover:shadow-md transition-all group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-teal-light text-teal flex items-center justify-center group-hover:bg-teal group-hover:text-white transition-colors">
+                                <i data-lucide="${d.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold text-teal bg-ice px-2.5 py-1 rounded-md border border-borderline">${d.categoryLabel}</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-navy leading-snug">${d.name}</h3>
+                        <p class="text-xs text-slatebody leading-relaxed mt-2">${d.summary}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-borderline flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-navy">${d.fee}</span>
+                        <button onclick="openDeptModal('${d.id}')" class="text-xs font-semibold text-teal hover:text-navy transition-colors cursor-pointer inline-flex items-center gap-1">
+                            View Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Category Filter Buttons
+        document.querySelectorAll('.dept-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setFilter(btn.dataset.filter);
+            });
+        });
+
+        function setFilter(filter) {
+            document.querySelectorAll('.dept-filter-btn').forEach(b => {
+                if (b.dataset.filter === filter) {
+                    b.classList.add('bg-navy', 'text-white');
+                    b.classList.remove('bg-ice', 'text-navy', 'border', 'border-borderline');
+                } else {
+                    b.classList.remove('bg-navy', 'text-white');
+                    b.classList.add('bg-ice', 'text-navy', 'border', 'border-borderline');
+                }
+            });
+            renderDepartments(filter);
+        }
+
+        function setFilterAndScroll(filter) {
+            setFilter(filter);
+        }
+
+        // Department Details Modal
+        function openDeptModal(id) {
+            const dept = departments.find(d => d.id === id);
+            if (!dept) return;
+            document.getElementById('modalCategory').textContent = dept.categoryLabel;
+            document.getElementById('modalTitle').textContent = dept.name;
+            document.getElementById('modalDesc').textContent = dept.summary;
+            document.getElementById('modalFee').textContent = dept.fee;
+            document.getElementById('modalPrep').textContent = dept.prep;
+            document.getElementById('modalIconWrap').innerHTML = `<i data-lucide="${dept.icon}" class="w-5 h-5"></i>`;
+            document.getElementById('modalServices').innerHTML = dept.services.map(s => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal shrink-0 mt-0.5"></i>
+                    <span>${s}</span>
+                </li>
+            `).join('');
+            document.getElementById('modalSlots').innerHTML = dept.slots.map(slot => `
+                <span class="text-xs font-medium bg-ice border border-borderline text-navy px-2.5 py-1 rounded-md">${slot}</span>
+            `).join('');
+            document.getElementById('modalBookBtn').onclick = () => {
+                closeDeptModal();
+                document.getElementById('bookDept').value = dept.name;
+                document.getElementById('book-appointment').scrollIntoView({ behavior: 'smooth' });
+            };
+            document.getElementById('deptModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDeptModal() {
+            document.getElementById('deptModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('deptModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDeptModal();
+        });
+
+        // Time Slot Selection
+        document.querySelectorAll('.slot-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.slot-pill').forEach(p => {
+                    p.classList.remove('bg-teal', 'text-white', 'border-teal');
+                    p.classList.add('bg-ice', 'text-navy', 'border-borderline');
+                });
+                pill.classList.add('bg-teal', 'text-white', 'border-teal');
+                pill.classList.remove('bg-ice', 'text-navy', 'border-borderline');
+                selectedTimeSlot = pill.dataset.slot;
+            });
+        });
+
+        // Inline Appointment Booking Form Submission
+        document.getElementById('inlineBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookPatientName').value.trim();
+            const phone = document.getElementById('bookPhone').value.trim();
+            const dept = document.getElementById('bookDept').value;
+            const date = document.getElementById('bookDate').value;
+            const visitType = document.querySelector('input[name="visitType"]:checked').value;
+            const errorEl = document.getElementById('bookingError');
+
+            if (name.length < 2 || phone.length < 8 || !date) {
+                errorEl.textContent = 'Please enter a valid patient name, mobile number, and preferred date.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            const refId = 'AC-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('confRefId').textContent = refId;
+            document.getElementById('confName').textContent = name;
+            document.getElementById('confDept').textContent = dept;
+            document.getElementById('confDate').textContent = date;
+            document.getElementById('confSlot').textContent = selectedTimeSlot;
+            document.getElementById('confType').textContent = visitType;
+            document.getElementById('confPhone').textContent = phone;
+
+            const waText = encodeURIComponent(
+                `Hello Apex Care Clinic, I have booked an appointment.\nRef ID: ${refId}\nPatient: ${name}\nDepartment: ${dept}\nDate: ${date}\nSlot: ${selectedTimeSlot}\nType: ${visitType}\nPhone: ${phone}`
+            );
+            document.getElementById('confWhatsappBtn').href = `https://wa.me/912066408200?text=${waText}`;
+
+            document.getElementById('inlineBookingForm').classList.add('hidden');
+            document.getElementById('bookingConfirmation').classList.remove('hidden');
+            lucide.createIcons();
+        });
+
+        function resetBookingForm() {
+            document.getElementById('inlineBookingForm').reset();
+            document.getElementById('bookingConfirmation').classList.add('hidden');
+            document.getElementById('inlineBookingForm').classList.remove('hidden');
+            setDefaultDate();
+        }
+
+        function setDefaultDate() {
+            const dateInput = document.getElementById('bookDate');
+            const today = new Date();
+            dateInput.min = today.toISOString().split('T')[0];
+            today.setDate(today.getDate() + 1);
+            dateInput.value = today.toISOString().split('T')[0];
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            setDefaultDate();
+            renderDepartments('all');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
